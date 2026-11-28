@@ -1,167 +1,199 @@
-<div align="center">
+✦ SHEEN Music
 
-<br/>
-<br/>
+<p align="center">
+  <strong>One player. Two experiences.</strong>
+  <br/>
+  A music player with two iconic interfaces, powered by one unified music engine.
+</p><p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white" />
+  <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" />
+  <img src="https://img.shields.io/badge/Status-In%20Development-orange?style=flat-square" />
+</p>---
 
-<img src="Logo.png" alt="SHEEN Music app icon" width="200" />
+About
 
-# SHEEN Music
+SHEEN Music is an open-source Android music player designed around a simple idea: you shouldn't have to choose between your favourite music-player experiences.
 
-### One player. Two experiences.
+SHEEN brings two distinct visual experiences into one application:
 
-<br/>
+- Apple Music Experience — An elegant interface inspired by Apple Music's latest Liquid Glass design language.
+- Spotify Experience — A modern interface inspired by Spotify's familiar dark aesthetic and navigation.
 
-[![Latest release](https://img.shields.io/github/v/release/kushagrasinghx/BitChord?style=for-the-badge&labelColor=0d1117)](https://github.com/kushagrasinghx/BitChord/releases)
-[![License](https://img.shields.io/github/license/kushagrasinghx/BitChord?style=for-the-badge&labelColor=0d1117)](https://github.com/kushagrasinghx/BitChord/blob/main/LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/kushagrasinghx/BitChord/total?style=for-the-badge&labelColor=0d1117)](https://github.com/kushagrasinghx/BitChord/releases)
+Both experiences share the same underlying music engine, library, playback state and functionality.
 
-<br/>
+Change the appearance, not your music experience.
 
-[**Overview**](#overview) · [**Interfaces**](#interfaces) · [**Features**](#features) · [**Roadmap**](#roadmap) · [**Building**](#building) · [**Disclaimer**](#disclaimer)
+Two interfaces. One application.
 
-<br/>
+ Apple Music Experience
 
-<a href="https://trendshift.io/repositories/177639?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-177639" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/177639" alt="kushagrasinghx%2FBitChord | Trendshift" width="250" height="55"/></a>
+An elegant, immersive music experience inspired by the latest Apple Music Android interface.
 
-</div>
+Planned design elements:
 
-> [!IMPORTANT]
-> SHEEN Music is not affiliated with, endorsed by, or connected to YouTube, Google, Apple, or Spotify in any way. Use it at your own discretion.
+- Liquid Glass-inspired surfaces.
+- Floating translucent navigation.
+- Artwork-focused layouts.
+- Dynamic artwork-derived backgrounds.
+- Refined Now Playing screen.
+- Minimalist library and search.
 
----
+Status: In development.
 
-<div align="center">
+Spotify Experience
 
-<img src="Banner.png" alt="SHEEN Music banner" width="100%" />
+A familiar, modern music experience inspired by Spotify.
 
-<h1><a id="overview"></a>Overview</h1>
+Planned design elements:
 
-</div>
+- Dark visual identity.
+- Spotify-inspired green accents.
+- Modern home screen.
+- Colourful search categories.
+- Playlist-focused library.
+- Immersive Now Playing screen.
 
-**SHEEN Music** is an advanced Android music player offering two distinct visual experiences: an Apple Music-inspired Liquid Glass interface and a Spotify-inspired interface, powered by one shared music engine.
-
----
-
-<div align="center">
-
-<h1><a id="interfaces"></a>Two Distinct Interfaces</h1>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-
-### 🍎 Apple Music-Inspired Experience
-- **Liquid Glass Aesthetic** — Frosted translucent glass panels via Haze, immersive dynamic blur, and mesh gradients driven by real-time artwork colour extraction.
-- **Motion Artwork & Canvas** — Animated sleeve covers and video backgrounds.
-- **Synchronized Lyrics** — Apple Music-style syllable and word-level timed lyrics animation.
-
-    </td>
-    <td width="50%" valign="top">
-
-### 🟩 Spotify-Inspired Experience
-- **Sleek Dark Vibe** — High-contrast dark surfaces, compact track rows, and quick-access filters.
-- **Playlist & Liked Songs Sync** — Seamless integration with your Spotify account and liked library.
-- **Rich Social & Presence** — Discord Rich Presence integration and Last.fm/ListenBrainz scrobbling.
-
-    </td>
-  </tr>
-</table>
-
-</div>
+Status: Planned.
 
 ---
 
-<div align="center">
+Features
 
-<h1><a id="features"></a>Feature Matrix</h1>
+SHEEN builds upon BitChord's existing music-player foundation.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
+Music
 
-#### Implemented Features (Production)
-- **Search, browse and play** YouTube Music catalogue.
-- **Hi-Res Lossless Audio** — FLAC/ALAC from modular sources with YouTube Music fallback.
-- **True Crossfade & Gapless** — Adjustable 0–12s smooth crossfading.
-- **Automix [Beta]** — DJ-style beat-matched transitions and tempo-stretching.
-- **Offline Downloads** — Save tracks with embedded metadata and lyrics tags.
-- **Local Music Library** — Full device media scanning.
-- **Google Sign-In** — Authenticate securely to sync personalized feeds.
-- **Bit-Perfect USB Exclusive Output** — Send lossless audio directly to USB DACs.
-- **Per-Network Quality Settings** — Distinct Wi-Fi and mobile data ceilings.
+- YouTube Music integration.
+- Music search and streaming.
+- Background playback.
+- Album and artist browsing.
+- Playlist support.
 
-    </td>
-    <td width="50%" valign="top">
+Playback
 
-#### Planned Features (Roadmap)
-- **Multi-Device Cloud Sync** — Real-time playback synchronization across trusted devices.
-- **Advanced DSP Equalizer Profiles** — Custom parametric EQ presets and binaural spatial audio renderers.
-- **Cloud Backup & Restore** — Automated encrypted backups of user stats, playlists, and preferences to personal cloud storage.
-- **Enhanced Tablet Canonical Layouts** — Multi-pane side-by-side library and playback navigation.
+- Media3-based playback engine.
+- Playback queue management.
+- Shuffle and repeat.
+- Gapless playback support where available.
+- Media notifications and lock-screen controls.
 
-    </td>
-  </tr>
-</table>
+Music Experience
 
-</div>
+- Synchronized lyrics.
+- Multiple lyrics providers.
+- Download and offline caching functionality.
+- Equalizer and audio processing capabilities.
+- Automix functionality, subject to build configuration.
 
----
+Additional
 
-<div align="center">
+- Spotify library importing.
+- Android Auto integration.
+- Discord Rich Presence.
+- Listen Together functionality.
 
-<h1><a id="roadmap"></a>Development Roadmap</h1>
-
-- [x] **v1.0** — Core playback engine, modular source registry, and media3 session integration.
-- [x] **v1.1** — Dual interface architecture (Liquid Glass and Spotify-inspired layouts), word-synced lyrics, and USB exclusive output.
-- [ ] **v1.2** — Canonical tablet layouts, advanced parametric equalizer, and offline backup export.
-- [ ] **v2.0** — Multi-device synchronization and community plugin repository enhancements.
-
-</div>
+Feature availability may depend on the build configuration and supported services.
 
 ---
 
-<div align="center">
+UI Switching
 
-<h1><a id="building"></a>Building & Installation</h1>
+SHEEN Music is designed around two independently developed interfaces sharing one music engine.
 
-### Prerequisites
-- Android Studio Ladybug or newer
-- JDK 17
-- Android SDK (Compile SDK 36, Min SDK 26)
+Component| Apple Music| Spotify
+Home| Liquid Glass-inspired| Spotify-inspired
+Navigation| Floating navigation| Spotify-style navigation
+Player| Immersive artwork-focused| Dark immersive player
+Library| Apple Music-inspired| Spotify-inspired
+Search| Minimal search| Category-based search
 
-### Compilation
-Clone the repository and run gradle from the project root:
-
-```bash
-git clone https://github.com/kushagrasinghx/BitChord.git
-cd BitChord
-gradle :app:assembleDebug
-```
-
-</div>
+The goal is to allow users to switch between interfaces without losing their current playback session, queue or library.
 
 ---
 
-<div align="center">
+Roadmap
 
-<h1><a id="contributing"></a>Contributing & Attribution</h1>
-
-SHEEN Music builds upon the solid foundation and architecture of **BitChord** (originally created by Kushagra Singh under the GPLv3 license). We welcome contributions! Please review our [Contributing Guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
-
-[**Contributing Guide**](CONTRIBUTING.md) · [**Code of Conduct**](CODE_OF_CONDUCT.md) · [**Maintainers**](MAINTAINERS.md) · [**Additional Docs**](ADDITIONAL.md)
-
-</div>
+- [x] Establish working Android application foundation.
+- [x] Preserve existing music playback architecture.
+- [ ] Introduce interchangeable UI architecture.
+- [ ] Develop Apple Music Liquid Glass interface.
+- [ ] Implement Apple Music-inspired Now Playing.
+- [ ] Redesign Library and Search.
+- [ ] Develop Spotify-inspired interface.
+- [ ] Implement seamless UI switching.
+- [ ] Add interface previews.
+- [ ] Complete visual polishing and testing.
 
 ---
 
-<div align="center">
+Screenshots
 
-<h1><a id="disclaimer"></a>Disclaimer & Legal Notice</h1>
+Screenshots will be added as the new interfaces are developed.
 
-SHEEN Music is an independent, community-driven third-party audio player and client. It is **not** associated with Google LLC, YouTube Music, Apple Inc., Spotify AB, or any of their parent companies.
+Apple Music Experience| Spotify Experience
+Coming soon| Coming soon
 
-* **No Media Hosting:** SHEEN Music does not host, upload, or store copyrighted music files. It operates strictly as an interface to scan local device storage or stream media directly from public or user-authenticated APIs.
-* **Fair Use & API Usage:** This software is created solely for personal research, educational, and fair-use purposes.
-* **Copyleft:** Distributed under the **GNU General Public License v3.0 (GPLv3)**. See the [LICENSE](LICENSE) file for details.
+---
 
-</div>
+Installation
+
+Android installation instructions and official release downloads will be published here when SHEEN Music has its first public release.
+
+For now, the project is under active development.
+
+---
+
+Credits & Acknowledgements
+
+SHEEN Music is based on the open-source "BitChord" (https://github.com/kushagrasinghx/BitChord) project.
+
+Special thanks to the original BitChord developers and contributors for building the foundation that makes SHEEN Music possible.
+
+This project retains applicable upstream copyright notices and third-party attributions.
+
+---
+
+Contributing
+
+Contributions, suggestions and bug reports are welcome.
+
+Before contributing:
+
+1. Check the existing issues.
+2. Describe the proposed changes.
+3. Follow the existing project architecture.
+4. Preserve the shared playback engine and existing functionality.
+
+More detailed contribution instructions will be maintained as development progresses.
+
+---
+
+Disclaimer
+
+SHEEN Music is an independent, community-developed project.
+
+It is not affiliated with, endorsed by or sponsored by Apple or Spotify.
+
+Apple Music and Spotify are trademarks of their respective owners. Their names are used only to describe the visual design inspirations of the available interfaces.
+
+Music availability and streaming functionality depend on third-party services.
+
+---
+
+License
+
+SHEEN Music is based on BitChord.
+
+See the repository's "LICENSE" file and applicable third-party licence notices for licensing information.
+
+All original copyright notices and required attributions must be preserved.
+
+---
+
+<p align="center">
+  <strong>SHEEN Music</strong>
+  <br/>
+  One player. Two experiences.
+  <br/><br/>
+  Made with Kotlin and a passion for music.
+</p>

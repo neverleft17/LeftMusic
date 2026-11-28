@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharedui_search_hint">Songs, artists, albums, playlists</string>
+    <string name="sharedui_search_addons_hint">Search addons</string>
+    <string name="sharedui_search_library_hint">Search library</string>
+</resources>

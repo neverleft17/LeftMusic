@@ -18,10 +18,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppFont
+import com.music.bitchord.data.settings.SheenUiSystem
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.CompositionLocalProvider
 
 // Apple Music's signature red. No longer the primary accent, but kept for the
 // spots (Replay's rank badge) that want that specific red regardless of theme.
 val AccentRed = Color(0xFFFA2D48)
+
+val SpotifyGreen = Color(0xFF1DB954)
 
 private val DarkColors = darkColorScheme(
     primary = Color.White,
@@ -46,6 +51,32 @@ private val LightColors = lightColorScheme(
     onSurfaceVariant = Color(0xFF6E6E73),
     outline = Color(0xFFE5E5EA),
 )
+
+private val SpotifyDarkColors = darkColorScheme(
+    primary = SpotifyGreen,
+    onPrimary = Color.Black,
+    background = Color(0xFF121212),
+    onBackground = Color.White,
+    surface = Color(0xFF181818),
+    onSurface = Color.White,
+    surfaceVariant = Color(0xFF282828),
+    onSurfaceVariant = Color(0xFFB3B3B3),
+    outline = Color(0xFF333333),
+)
+
+private val SpotifyLightColors = lightColorScheme(
+    primary = SpotifyGreen,
+    onPrimary = Color.White,
+    background = Color(0xFFF8F8F8),
+    onBackground = Color.Black,
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color.Black,
+    surfaceVariant = Color(0xFFEDEDED),
+    onSurfaceVariant = Color(0xFF535353),
+    outline = Color(0xFFDCDCDC),
+)
+
+val LocalSheenUiSystem = compositionLocalOf { SheenUiSystem.APPLE_MUSIC }
 
 /**
  * SF Pro Display, the face Apple Music itself is set in, drawn one weight
@@ -142,16 +173,23 @@ private fun Typography.withFamily(family: FontFamily) = Typography(
 fun BitChordTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     font: AppFont = AppFont.DEFAULT,
+    sheenUiSystem: SheenUiSystem = SheenUiSystem.APPLE_MUSIC,
     content: @Composable () -> Unit,
 ) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
-        typography = when (font) {
-            AppFont.DEFAULT -> BitChordTypography
-            AppFont.LEGACY -> LegacyTypography
-        },
-        content = content,
-    )
+    val colorScheme = when (sheenUiSystem) {
+        SheenUiSystem.SPOTIFY -> if (darkTheme) SpotifyDarkColors else SpotifyLightColors
+        SheenUiSystem.APPLE_MUSIC -> if (darkTheme) DarkColors else LightColors
+    }
+    CompositionLocalProvider(LocalSheenUiSystem provides sheenUiSystem) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = when (font) {
+                AppFont.DEFAULT -> BitChordTypography
+                AppFont.LEGACY -> LegacyTypography
+            },
+            content = content,
+        )
+    }
 }
 
 /**

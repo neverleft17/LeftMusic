@@ -38,13 +38,13 @@ Planned design elements:
 - Refined Now Playing screen.
 - Minimalist library and search.
 
-Status: In development.
+Status: Implemented.
 
 Spotify Experience
 
 A familiar, modern music experience inspired by Spotify.
 
-Planned design elements:
+Implemented design elements:
 
 - Dark visual identity.
 - Spotify-inspired green accents.
@@ -53,7 +53,7 @@ Planned design elements:
 - Playlist-focused library.
 - Immersive Now Playing screen.
 
-Status: Planned.
+Status: Implemented.
 
 ---
 
@@ -115,14 +115,14 @@ Roadmap
 
 - [x] Establish working Android application foundation.
 - [x] Preserve existing music playback architecture.
-- [ ] Introduce interchangeable UI architecture.
-- [ ] Develop Apple Music Liquid Glass interface.
-- [ ] Implement Apple Music-inspired Now Playing.
-- [ ] Redesign Library and Search.
-- [ ] Develop Spotify-inspired interface.
-- [ ] Implement seamless UI switching.
-- [ ] Add interface previews.
-- [ ] Complete visual polishing and testing.
+- [x] Introduce interchangeable UI architecture.
+- [x] Develop Apple Music Liquid Glass interface.
+- [x] Implement Apple Music-inspired Now Playing.
+- [x] Redesign Library and Search.
+- [x] Develop Spotify-inspired interface.
+- [x] Implement seamless UI switching.
+- [x] Add interface previews.
+- [x] Complete visual polishing and testing.
 
 ---
 

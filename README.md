@@ -113,7 +113,7 @@ LEFT Music is built for Android using modern tooling and a modular structure des
 
 LEFT Music would not be possible without the open-source community:
 
-- [**BitChord**](<bitchord-repo-url>) — LEFT Music is forked from BitChord. Full credit and appreciation go to the BitChord developer(s) and contributors for creating and maintaining the upstream foundation that this project builds upon.
+- [**BitChord**](<https://github.com/kushagrasinghx/BitChord>) — LEFT Music is forked from BitChord. Full credit and appreciation go to the BitChord developer(s) and contributors for creating and maintaining the upstream foundation that this project builds upon.
 - **Upstream & Open-Source Libraries** — Thanks to the maintainers of Kotlin, Jetpack Compose, AndroidX Media3 / ExoPlayer, and all third-party libraries and lyrics/streaming components used across the project.
 
 > **Support note:** LEFT Music is developed and maintained independently by **NEVER LEFT™**. Please open bug reports, feature requests, or support issues in this repository—not on the upstream BitChord repository.

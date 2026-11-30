@@ -1,7 +1,7 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
-extra["bitchordVersionCode"] = 42
-extra["bitchordVersionName"] = "1.10"
-extra["bitchordBetaSuffix"] = ""
+extra["leftmusicVersionCode"] = 42
+extra["leftmusicVersionName"] = "1.10"
+extra["leftmusicBetaSuffix"] = ""
 
 plugins {
     id("com.android.application") version "9.1.1" apply false

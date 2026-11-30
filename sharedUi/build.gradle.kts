@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.music.bitchord.sharedui"
+    namespace = "com.music.leftmusic.sharedui"
     compileSdk = 36
 
     defaultConfig {

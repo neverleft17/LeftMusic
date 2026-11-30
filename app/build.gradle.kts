@@ -1,6 +1,11 @@
 import java.util.Properties
 import java.security.MessageDigest
+import java.io.ByteArrayOutputStream
 import java.io.FileInputStream
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipInputStream
+import java.util.zip.ZipOutputStream
 
 plugins {
     id("com.android.application")
@@ -12,17 +17,17 @@ val lastfmApiKey: String = (System.getenv("LASTFM_API_KEY") ?: "").trim()
 val lastfmSecret: String = (System.getenv("LASTFM_SECRET") ?: "").trim()
 val listenTogetherServer: String = (
     System.getenv("LISTEN_TOGETHER_SERVER")
-        ?: "https://bitchord-listen-together.onrender.com"
+        ?: "https://leftmusic-listen-together.onrender.com"
     ).trim().trimEnd('/')
 val addonAuthServer: String = (
     System.getenv("ADDON_AUTH_SERVER")
-        ?: "https://bitchord-auth.kushagrasingh.in"
+        ?: "https://leftmusic-auth.kushagrasingh.in"
     ).trim().trimEnd('/')
 
-val betaSuffix = rootProject.extra["bitchordBetaSuffix"] as String
+val betaSuffix = rootProject.extra["leftmusicBetaSuffix"] as String
 
 android {
-    namespace = "com.music.bitchord"
+    namespace = "com.music.leftmusic"
     compileSdk = 36
 
     androidResources {
@@ -30,11 +35,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.music.bitchord"
+        applicationId = "com.music.leftmusic"
         minSdk = 26
         targetSdk = 36
-        versionCode = rootProject.extra["bitchordVersionCode"] as Int
-        versionName = rootProject.extra["bitchordVersionName"] as String
+        versionCode = rootProject.extra["leftmusicVersionCode"] as Int
+        versionName = rootProject.extra["leftmusicVersionName"] as String
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -50,7 +55,7 @@ android {
             "ADDON_AUTH_URL",
             "\"${addonAuthServer.replace("\\", "\\\\").replace("\"", "\\\"")}\"",
         )
-        buildConfigField("String", "UPDATE_APK_PREFIX", "\"BitChord-\"")
+        buildConfigField("String", "UPDATE_APK_PREFIX", "\"LeftMusic-\"")
     }
 
     signingConfigs {
@@ -138,6 +143,66 @@ val newPipeExtractorStripped = tasks.register<org.gradle.api.tasks.bundling.Jar>
     }
 }
 
+/*
+ * media3-session's AndroidAutoConnectionStateObserver unconditionally queries
+ * content://androidx.car.app.connection, logging "Failed to find provider info
+ * for androidx.car.app.connection" whenever Android Auto is not installed.
+ * Strip its class from the AAR so app/src/main/java's guarded copy is the
+ * single definition in both debug and release builds.
+ */
+val media3SessionRaw: Configuration by configurations.creating {
+    isTransitive = false
+    isCanBeConsumed = false
+}
+dependencies {
+    media3SessionRaw("androidx.media3:media3-session:1.11.0")
+}
+val media3SessionStripped = tasks.register("stripMedia3SessionAutoObserver") {
+    val outputAar = layout.buildDirectory.file("stripped-libs/media3-session-1.11.0-patched.aar")
+    inputs.files(media3SessionRaw)
+    outputs.file(outputAar)
+    doLast {
+        val inputAar = inputs.files.singleFile
+        val outFile = outputAar.get().asFile
+        outFile.parentFile.mkdirs()
+        ZipFile(inputAar).use { aarZip ->
+            ZipOutputStream(outFile.outputStream().buffered()).use { aarOut ->
+                val entries = aarZip.entries()
+                while (entries.hasMoreElements()) {
+                    val entry = entries.nextElement()
+                    val newEntry = ZipEntry(entry.name)
+                    if (entry.name == "classes.jar") {
+                        aarOut.putNextEntry(newEntry)
+                        val baos = ByteArrayOutputStream()
+                        ZipInputStream(aarZip.getInputStream(entry).buffered()).use { jarIn ->
+                            ZipOutputStream(baos).use { jarOut ->
+                                var jarEntry = jarIn.nextEntry
+                                while (jarEntry != null) {
+                                    if (!jarEntry.name.startsWith("androidx/media3/session/AndroidAutoConnectionStateObserver")) {
+                                        jarOut.putNextEntry(ZipEntry(jarEntry.name))
+                                        jarIn.copyTo(jarOut)
+                                        jarOut.closeEntry()
+                                    }
+                                    jarIn.closeEntry()
+                                    jarEntry = jarIn.nextEntry
+                                }
+                            }
+                        }
+                        aarOut.write(baos.toByteArray())
+                        aarOut.closeEntry()
+                    } else {
+                        aarOut.putNextEntry(newEntry)
+                        if (!entry.isDirectory) {
+                            aarZip.getInputStream(entry).use { it.copyTo(aarOut) }
+                        }
+                        aarOut.closeEntry()
+                    }
+                }
+            }
+        }
+    }
+}
+
 dependencies {
     implementation(project(":shared"))
     implementation(project(":sharedUi"))
@@ -151,6 +216,8 @@ dependencies {
     // foundation depends on ui, not the reverse — and this exact pairing was
     // already in effect (foundation was reaching 1.10.0 transitively through
     // the liquid-glass library before that dependency was removed).
+    implementation(project(":shared"))
+    implementation(project(":sharedUi"))
     implementation("androidx.compose.foundation:foundation:1.10.0")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
@@ -171,7 +238,9 @@ dependencies {
 
     // ---- Media playback: Media3 / ExoPlayer ----
     implementation("androidx.media3:media3-exoplayer:1.11.0")
-    implementation("androidx.media3:media3-session:1.11.0")
+    implementation(files(media3SessionStripped))
+    implementation("androidx.lifecycle:lifecycle-service:2.8.7")
+    implementation("androidx.media:media:1.7.0")
     implementation("androidx.media3:media3-common:1.11.0")
     implementation("androidx.media3:media3-datasource-okhttp:1.11.0")
     // The lyrics share's video: a canvas clip, blurred, with the card laid over it.
@@ -223,7 +292,7 @@ dependencies {
     // a camera scanner and an Activity with it, and nothing here reads a code —
     // a party is joined by tapping somebody else's link or typing six
     // characters. This produces the bit matrix; the drawing is ours, in
-    // [com.music.bitchord.ui.components.QrCode], so the result is styled like
+    // [com.music.leftmusic.ui.components.QrCode], so the result is styled like
     // the rest of the app rather than a stock black-and-white bitmap.
     implementation("com.google.zxing:core:3.5.3")
 
@@ -284,25 +353,25 @@ dependencies {
     // ---- Casting: Google Cast sender + the route discovery it sits on ----
     // The framework and the router only. media3-cast is left out on purpose:
     // its CastPlayer hands the receiver whatever URI a MediaItem carries, and
-    // ours are `bitchord://` addresses that only the service's resolver can
-    // turn into a real stream — see [com.music.bitchord.playback.cast.CastPlayback].
+    // ours are `leftmusic://` addresses that only the service's resolver can
+    // turn into a real stream — see [com.music.leftmusic.playback.cast.CastPlayback].
     implementation("com.google.android.gms:play-services-cast-framework:22.2.0")
     implementation("androidx.mediarouter:mediarouter:1.8.1")
 
     // ---- The watch app (wearos/): Data Layer state out, commands in ----
-    // See com.music.bitchord.wear.WearBridge. Rides on the Play services base
+    // See com.music.leftmusic.wear.WearBridge. Rides on the Play services base
     // the Cast framework already brings, so it adds very little.
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
 
     // ---- Google Drive backup: the device's own Google sign-in ----
-    // See com.music.bitchord.data.backup.DriveAuth. Only the authorization
+    // See com.music.leftmusic.data.backup.DriveAuth. Only the authorization
     // client: Drive itself is three REST calls over OkHttp, which is far
     // lighter than the google-api-services-drive client and its HTTP stack.
     implementation("com.google.android.gms:play-services-auth:21.3.0")
     // Opens the watch app after an update, so its install prompt is on screen.
     implementation("androidx.wear:wear-remote-interactions:1.1.0")
 
-    // ---- "BitChord for Wear OS": the first install onto a watch ----
+    // ---- "LeftMusic for Wear OS": the first install onto a watch ----
     // Without the Play Store only ADB can install on a watch, so this phone is
     // the ADB client, over the watch's Wireless debugging — see WatchInstaller.
     // GPL-3.0/Apache-2.0 dual-licensed. Its own BouncyCastle (jdk15to18) is the

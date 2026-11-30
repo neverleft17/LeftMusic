@@ -1,137 +1,199 @@
- #               **LEFT Music**
+✦ SHEEN Music
 
-**One player. Two experiences.**
+<p align="center">
+  <strong>One player. Two experiences.</strong>
+  <br/>
+  A music player with two iconic interfaces, powered by one unified music engine.
+</p><p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white" />
+  <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" />
+  <img src="https://img.shields.io/badge/Status-In%20Development-orange?style=flat-square" />
+</p>---
 
-LEFT Music is an independent Android music player developed under **NEVER LEFT™**. Built around a single shared playback foundation, it lets you switch between two distinct visual experiences—an Apple Music-inspired Liquid Glass interface and a Spotify-inspired dark interface—inside one application.
+About
 
----
+SHEEN Music is an open-source Android music player designed around a simple idea: you shouldn't have to choose between your favourite music-player experiences.
 
-## Overview
+SHEEN brings two distinct visual experiences into one application:
 
-Most music apps lock you into one visual language. LEFT Music separates how your player looks from how it plays:
+- Apple Music Experience — An elegant interface inspired by Apple Music's latest Liquid Glass design language.
+- Spotify Experience — A modern interface inspired by Spotify's familiar dark aesthetic and navigation.
 
-- **One application, two distinct interfaces**—switch visual experiences without installing separate apps or sacrificing consistency.
-- **Shared playback core**—your queue, playback state, and audio engine stay independent from the active UI.
-- **Independent identity**—visual inspiration meets original polish, performance, and customization under NEVER LEFT™.
+Both experiences share the same underlying music engine, library, playback state and functionality.
 
----
+Change the appearance, not your music experience.
 
-## Two Experiences
+Two interfaces. One application.
 
-Each interface maintains its own visual identity and navigation language rather than blending styles into a mixed UI.
+ Apple Music Experience
 
-| Dimension | Apple Music-Inspired Experience | Spotify-Inspired Experience |
-| :--- | :--- | :--- |
-| **Visual Language** | Liquid Glass-inspired, translucent & layered surfaces | Dark-themed identity with green accents |
-| **Layout Focus** | Artwork-first presentation & refined typography | Playlist-focused browsing & discovery cards |
-| **Navigation** | Minimalist navigation & clear visual hierarchy | Familiar streaming-oriented navigation patterns |
-| **Now Playing** | Dynamic, fluid, and immersive artwork-led view | Clean, dark, and immersive streaming player view |
-| **Motion** | Smooth, fluid transitions and animations | Snappy, modern card-based interactions |
+An elegant, immersive music experience inspired by the latest Apple Music Android interface.
 
----
+Planned design elements:
 
-## Features & Capabilities
+- Liquid Glass-inspired surfaces.
+- Floating translucent navigation.
+- Artwork-focused layouts.
+- Dynamic artwork-derived backgrounds.
+- Refined Now Playing screen.
+- Minimalist library and search.
 
-> **Note on availability:** The capabilities below reflect the project's design scope. Availability may vary depending on the specific build, configuration, device, or third-party service—not every feature is guaranteed to be implemented or active in every release.
+Status: Implemented.
 
-### Discovery & Library
-- YouTube Music integration
-- Music search and discovery
-- Artist, album, and playlist browsing
-- Spotify library importing
+Spotify Experience
 
-### Playback & Audio
-- Media3 / ExoPlayer-based playback engine
-- Background playback
-- Media notifications and lock-screen controls
-- Queue management, shuffle, and repeat
-- Equalizer and audio-processing controls
-- Automix functionality
+A familiar, modern music experience inspired by Spotify.
 
-### Lyrics & Offline
-- Synchronized lyrics support
-- Multiple lyrics providers
-- Downloading and offline caching
+Implemented design elements:
 
-### Social & Ecosystem Integrations
-- Listen Together for synchronized listening
-- Android Auto integration
-- Discord Rich Presence
+- Dark visual identity.
+- Spotify-inspired green accents.
+- Modern home screen.
+- Colourful search categories.
+- Playlist-focused library.
+- Immersive Now Playing screen.
+
+Status: Implemented.
 
 ---
 
-## Architecture & Tech Stack
+Features
 
-LEFT Music is built for Android using modern tooling and a modular structure designed to keep playback independent from UI presentation:
+SHEEN builds upon LeftMusic's existing music-player foundation.
 
-- **Language:** Kotlin
-- **UI Toolkit:** Jetpack Compose
-- **Playback Engine:** AndroidX Media3 / ExoPlayer
-- **Streaming Integration:** YouTube Music via third-party components
-- **Architecture:** Modular design separating UI experiences from shared media and playback logic
+Music
 
-```text
-┌─────────────────────────────────────────────────────────┐
-│                     UI Layer (Compose)                  │
-│  ┌─────────────────────────┐ ┌───────────────────────┐  │
-│  │  Apple Music-Inspired   │ │   Spotify-Inspired    │  │
-│  │  (Liquid Glass UI)      │ │   (Dark / Green UI)   │  │
-│  └────────────┬────────────┘ └───────────┬───────────┘  │
-└───────────────┼──────────────────────────┼──────────────┘
-                └────────────┬─────────────┘
-                             ▼
-┌─────────────────────────────────────────────────────────┐
-│          Shared Playback & Media Core (Media3)          │
-│   Playback • Queue • Audio FX • Lyrics • Cache • Sync   │
-└─────────────────────────────────────────────────────────┘
-```
+- YouTube Music integration.
+- Music search and streaming.
+- Background playback.
+- Album and artist browsing.
+- Playlist support.
 
----
+Playback
 
-## Design Philosophy
+- Media3-based playback engine.
+- Playback queue management.
+- Shuffle and repeat.
+- Gapless playback support where available.
+- Media notifications and lock-screen controls.
 
-- **Visual craft without compromise:** Thoughtful spacing, typography, motion, and hierarchy across both interfaces.
-- **No unnecessary duplication:** One playback engine powers every experience.
-- **Strict interface separation:** Each UI stays true to its own aesthetic instead of mixing conflicting design languages.
-- **Performance first:** Fast, responsive, and reliable during everyday playback.
+Music Experience
 
----
+- Synchronized lyrics.
+- Multiple lyrics providers.
+- Download and offline caching functionality.
+- Equalizer and audio processing capabilities.
+- Automix functionality, subject to build configuration.
 
-## Getting Started
+Additional
 
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd <repository-directory>
-   ```
-2. Open the project in **Android Studio**.
-3. Let Gradle sync project dependencies.
-4. Build and run on an Android device or emulator.
+- Spotify library importing.
+- Android Auto integration.
+- Discord Rich Presence.
+- Listen Together functionality.
 
----
-## Credits & Acknowledgments
-
-LEFT Music would not be possible without the open-source community:
-
-- [**BitChord**](<https://github.com/kushagrasinghx/BitChord>) — LEFT Music is forked from BitChord. Full credit and appreciation go to the BitChord developer(s) and contributors for creating and maintaining the upstream foundation that this project builds upon.
-- **Upstream & Open-Source Libraries** — Thanks to the maintainers of Kotlin, Jetpack Compose, AndroidX Media3 / ExoPlayer, and all third-party libraries and lyrics/streaming components used across the project.
-
-> **Support note:** LEFT Music is developed and maintained independently by **NEVER LEFT™**. Please open bug reports, feature requests, or support issues in this repository—not on the upstream BitChord repository.
+Feature availability may depend on the build configuration and supported services.
 
 ---
 
-## License
+UI Switching
 
-This project retains and respects the license of its upstream project, **BitChord**. See the [LICENSE](LICENSE) file for full details.
+SHEEN Music is designed around two independently developed interfaces sharing one music engine.
+
+Component| Apple Music| Spotify
+Home| Liquid Glass-inspired| Spotify-inspired
+Navigation| Floating navigation| Spotify-style navigation
+Player| Immersive artwork-focused| Dark immersive player
+Library| Apple Music-inspired| Spotify-inspired
+Search| Minimal search| Category-based search
+
+The goal is to allow users to switch between interfaces without losing their current playback session, queue or library.
 
 ---
-## Disclaimer
 
-LEFT Music is an independent project by **NEVER LEFT™**. It is not affiliated with, endorsed by, or sponsored by Apple Inc., Spotify AB, Google LLC / YouTube, or Discord Inc. All trademarks, brand names, and visual references belong to their respective owners and are referenced solely as design or integration context.
+Roadmap
+
+- [x] Establish working Android application foundation.
+- [x] Preserve existing music playback architecture.
+- [x] Introduce interchangeable UI architecture.
+- [x] Develop Apple Music Liquid Glass interface.
+- [x] Implement Apple Music-inspired Now Playing.
+- [x] Redesign Library and Search.
+- [x] Develop Spotify-inspired interface.
+- [x] Implement seamless UI switching.
+- [x] Add interface previews.
+- [x] Complete visual polishing and testing.
+
+---
+
+Screenshots
+
+Screenshots will be added as the new interfaces are developed.
+
+Apple Music Experience| Spotify Experience
+Coming soon| Coming soon
+
+---
+
+Installation
+
+Android installation instructions and official release downloads will be published here when SHEEN Music has its first public release.
+
+For now, the project is under active development.
+
+---
+
+Credits & Acknowledgements
+
+SHEEN Music is based on the open-source "LeftMusic" (https://github.com/kushagrasinghx/LeftMusic) project.
+
+Special thanks to the original LeftMusic developers and contributors for building the foundation that makes SHEEN Music possible.
+
+This project retains applicable upstream copyright notices and third-party attributions.
+
+---
+
+Contributing
+
+Contributions, suggestions and bug reports are welcome.
+
+Before contributing:
+
+1. Check the existing issues.
+2. Describe the proposed changes.
+3. Follow the existing project architecture.
+4. Preserve the shared playback engine and existing functionality.
+
+More detailed contribution instructions will be maintained as development progresses.
+
+---
+
+Disclaimer
+
+SHEEN Music is an independent, community-developed project.
+
+It is not affiliated with, endorsed by or sponsored by Apple or Spotify.
+
+Apple Music and Spotify are trademarks of their respective owners. Their names are used only to describe the visual design inspirations of the available interfaces.
+
+Music availability and streaming functionality depend on third-party services.
+
+---
+
+License
+
+SHEEN Music is based on LeftMusic.
+
+See the repository's "LICENSE" file and applicable third-party licence notices for licensing information.
+
+All original copyright notices and required attributions must be preserved.
 
 ---
 
 <p align="center">
-  <strong>LEFT Music</strong> — <em>One player. Two experiences.</em><br />
-  © NEVER LEFT™
+  <strong>SHEEN Music</strong>
+  <br/>
+  One player. Two experiences.
+  <br/><br/>
+  Made with Kotlin and a passion for music.
 </p>

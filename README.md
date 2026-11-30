@@ -1,4 +1,4 @@
-                # LEFT Music
+ #               **LEFT Music**
 
 **One player. Two experiences.**
 
